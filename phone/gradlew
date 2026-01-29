@@ -1,0 +1,22 @@
+#!/bin/sh
+# Gradle Wrapper Script
+
+APP_HOME=$(cd "$(dirname "$0")" && pwd)
+
+if [ -n "$JAVA_HOME" ]; then
+    JAVA_CMD="$JAVA_HOME/bin/java"
+else
+    JAVA_CMD="java"
+fi
+
+GRADLE_VERSION="8.5"
+GRADLE_HOME="$HOME/.gradle/wrapper/dists/gradle-$GRADLE_VERSION-bin"
+
+if [ ! -d "$GRADLE_HOME/gradle-$GRADLE_VERSION" ]; then
+    echo "Downloading Gradle $GRADLE_VERSION..."
+    mkdir -p "$GRADLE_HOME"
+    curl -sL "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip" -o "/tmp/gradle-$GRADLE_VERSION.zip"
+    unzip -q -o "/tmp/gradle-$GRADLE_VERSION.zip" -d "$GRADLE_HOME"
+fi
+
+exec "$GRADLE_HOME/gradle-$GRADLE_VERSION/bin/gradle" "$@"

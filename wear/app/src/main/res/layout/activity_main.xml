@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+    WATCH UI LAYOUT
+    Einfaches vertikales Layout für runde Smartwatch-Displays
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:padding="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <!-- Status-Anzeige -->
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Bereit"
+            android:textColor="#AAAAAA"
+            android:textSize="14sp" />
+
+        <!-- Herzfrequenz (groß & rot) -->
+        <TextView
+            android:id="@+id/hrText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="-- BPM"
+            android:textColor="#FF5555"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <!-- Beschleunigung (kleiner & grün) -->
+        <TextView
+            android:id="@+id/accelText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="-- m/s²"
+            android:textColor="#55FF55"
+            android:textSize="18sp" />
+
+        <!-- Start/Stop Button -->
+        <Button
+            android:id="@+id/toggleButton"
+            android:layout_width="120dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp"
+            android:text="START"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+
+</ScrollView>

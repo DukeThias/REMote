@@ -1,0 +1,28 @@
+#!/bin/sh
+# Gradle Wrapper Script
+
+# Bestimme Projekt-Verzeichnis
+APP_HOME=$(cd "$(dirname "$0")" && pwd)
+
+# Java finden
+if [ -n "$JAVA_HOME" ]; then
+    JAVA_CMD="$JAVA_HOME/bin/java"
+else
+    JAVA_CMD="java"
+fi
+
+# Gradle Version
+GRADLE_VERSION="8.5"
+GRADLE_HOME="$HOME/.gradle/wrapper/dists/gradle-$GRADLE_VERSION-bin"
+GRADLE_JAR="$GRADLE_HOME/gradle-$GRADLE_VERSION/lib/gradle-launcher-*.jar"
+
+# Gradle herunterladen falls nicht vorhanden
+if [ ! -d "$GRADLE_HOME/gradle-$GRADLE_VERSION" ]; then
+    echo "Downloading Gradle $GRADLE_VERSION..."
+    mkdir -p "$GRADLE_HOME"
+    curl -sL "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip" -o "/tmp/gradle-$GRADLE_VERSION.zip"
+    unzip -q -o "/tmp/gradle-$GRADLE_VERSION.zip" -d "$GRADLE_HOME"
+fi
+
+# Gradle ausführen
+exec "$GRADLE_HOME/gradle-$GRADLE_VERSION/bin/gradle" "$@"
